@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon White Paper Generator</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .lucide {
+            width: 1em;
+            height: 1em;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // Lucide React icons as SVG components
+        const FileText = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                <polyline points="14,2 14,8 20,8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10,9 9,9 8,9"/>
+            </svg>
+        );
+
+        const Download = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7,10 12,15 17,10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+        );
+
+        const AlertCircle = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+        );
+
+        const CheckCircle = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22,4 12,14.01 9,11.01"/>
+            </svg>
+        );
+
+        const Calendar = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+        );
+
+        const DollarSign = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+        );
+
+        const Users = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+        );
+
+        const Target = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="2"/>
+            </svg>
+        );
+
+        const Shield = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+        );
+
+        const Briefcase = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+        );
+
+        const ChevronRight = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="9,18 15,12 9,6"/>
+            </svg>
+        );
+
+        const ChevronLeft = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="15,18 9,12 15,6"/>
+            </svg>
+        );
+
+        const Save = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17,21 17,13 7,13 7,21"/>
+                <polyline points="7,3 7,8 15,8"/>
+            </svg>
+        );
+
+        const FolderOpen = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M6 14l1.45-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.55 6a2 2 0 0 1-1.94 1.5H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 0 1 1.66.9l.82 1.2a2 2 0 0 0 1.66.9H18a2 2 0 0 1 2 2v2"/>
+            </svg>
+        );
+
+        const Trash2 = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="3,6 5,6 21,6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                <line x1="10" y1="11" x2="10" y2="17"/>
+                <line x1="14" y1="11" x2="14" y2="17"/>
+            </svg>
+        );
+
+        const Clock = () => (
+            <svg className="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+            </svg>
+        );
+
+        const AmazonWhitePaperGenerator = () => {
+            const [formData, setFormData] = React.useState({});
+            const [currentSection, setCurrentSection] = React.useState(0);
+            const [errors, setErrors] = React.useState({});
+            const [isGenerating, setIsGenerating] = React.useState(false);
+            const [generatedPaper, setGeneratedPaper] = React.useState('');
+            const [savedDrafts, setSavedDrafts] = React.useState([]);
+            const [showSaveModal, setShowSaveModal] = React.useState(false);
+            const [showLoadModal, setShowLoadModal] = React.useState(false);
+            const [draftName, setDraftName] = React.useState('');
+            const [lastSaved, setLastSaved] = React.useState(null);
+
+            const sections = [
+                {
+                    title: "Basic Information",
+                    icon: React.createElement(Briefcase),
+                    fields: [
+                        { key: 'businessUnit', label: 'Business Unit and team name', type: 'text', required: true },
+                        { key: 'projectTitle', label: 'Project title', type: 'text', required: true, maxLength: 30, 
+                          helpText: 'Should be unique and brief (30 character limit). Format: Region-BU-FacilityType-Site-ProjectDescription. Example: NACF-ARS-ACY1-Dock Door Repair or NA-AMZL-DS-DJZ5-Dock Door Repair. BU = Business Unit (AMZL, GCF, Air, NACF, etc). Facility Type (DS, ARS, TNS, IXD, etc). Do not use generic names like "AMZL" as it loses unique identifier.' },
+                        { key: 'siteCodes', label: 'Site code(s) involved', type: 'text', required: true },
+                        { key: 'location', label: 'Location (city, state)', type: 'text', required: true },
+                        { key: 'requestSubType', label: 'Request sub-type', type: 'select', required: true, 
+                          options: ['Pilot', 'Network Rollout', 'Construction', 'Equipment Upgrade', 'Process Improvement', 'Other'] },
+                        { key: 'carNumber', label: 'Initiative CAR number', type: 'text', required: true },
+                        { key: 'totalFunding', label: 'Total funding amount requested ($)', type: 'number', required: true }
+                    ]
+                },
+                {
+                    title: "Financial Details",
+                    icon: React.createElement(DollarSign),
+                    fields: [
+                        { key: 'capex', label: 'CapEx amount ($)', type: 'number', required: true },
+                        { key: 'opex', label: 'OpEx amount ($)', type: 'number', required: true },
+                        { key: 'npv', label: 'NPV ($)', type: 'number', required: true },
+                        { key: 'paybackPeriod', label: 'Payback Period (months)', type: 'number', required: true },
+                        { key: 'inOP2Budget', label: 'Was this included in the OP2 budget?', type: 'select', required: true, options: ['Yes', 'No'] },
+                        { key: 'fundingSource', label: 'If not in OP2, where will funding come from?', type: 'text', required: false },
+                        { key: 'vendorLaborCost', label: 'Vendor Labor cost ($)', type: 'number', required: true },
+                        { key: 'equipmentCost', label: 'Equipment cost ($)', type: 'number', required: true },
+                        { key: 'freightCost', label: 'Freight cost ($)', type: 'number', required: true },
+                        { key: 'contingencyAmount', label: 'Contingency amount (typically 4%) ($)', type: 'number', required: true },
+                        { key: 'otherCosts', label: 'Other costs (specify)', type: 'text', required: false }
+                    ]
+                },
+                {
+                    title: "Project Timeline",
+                    icon: React.createElement(Calendar),
+                    fields: [
+                        { key: 'goLiveDate', label: 'Planned go-live date', type: 'date', required: true },
+                        { key: 'approvalDate', label: 'When do you need full approval by?', type: 'date', required: true },
+                        { key: 'poIssuanceDate', label: 'PO issuance date', type: 'date', required: true },
+                        { key: 'projectStartDate', label: 'Project start date', type: 'date', required: true },
+                        { key: 'projectCompletionDate', label: 'Project completion date', type: 'date', required: true },
+                        { key: 'benefitsRealized', label: 'When will benefits be realized?', type: 'date', required: true }
+                    ]
+                },
+                {
+                    title: "Problem Statement",
+                    icon: React.createElement(AlertCircle),
+                    fields: [
+                        { key: 'currentState', label: 'What is the current state of operations?', type: 'textarea', required: true },
+                        { key: 'problemMetrics', label: 'What specific metrics/KPIs demonstrate the problem?', type: 'textarea', required: true },
+                        { key: 'historicalData', label: 'What historical data supports the need for change?', type: 'textarea', required: true },
+                        { key: 'businessImpact', label: 'What is the impact on business operations?', type: 'textarea', required: true },
+                        { key: 'safetyQualityIssues', label: 'What safety, quality, or efficiency issues exist?', type: 'textarea', required: true }
+                    ]
+                },
+                {
+                    title: "Proposed Solution",
+                    icon: React.createElement(Target),
+                    fields: [
+                        { key: 'recommendedSolution', label: 'What is your recommended solution?', type: 'textarea', required: true },
+                        { key: 'solutionRationale', label: 'How did the team arrive at this solution?', type: 'textarea', required: true },
+                        { key: 'expectedOutcomes', label: 'What are the expected outcomes?', type: 'textarea', required: true },
+                        { key: 'successMeasurement', label: 'How will success be measured?', type: 'textarea', required: true },
+                        { key: 'alternativesConsidered', label: 'What alternatives were considered?', type: 'textarea', required: true }
+                    ]
+                },
+                {
+                    title: "Scope",
+                    icon: React.createElement(Target),
+                    fields: [
+                        { key: 'impactedSites', label: 'Which sites/locations are impacted?', type: 'textarea', required: true },
+                        { key: 'laborType', label: 'Are you using vendor or internal labor?', type: 'select', required: true, options: ['Vendor', 'Internal', 'Both'] },
+                        { key: 'vendorNames', label: 'If vendor, which vendor(s)?', type: 'text', required: false },
+                        { key: 'installationProcess', label: 'What is the installation process?', type: 'textarea', required: true },
+                        { key: 'operationalImpacts', label: 'What operational impacts are expected?', type: 'textarea', required: true },
+                        { key: 'trainingRequirements', label: 'Are there training requirements?', type: 'textarea', required: false }
+                    ]
+                },
+                {
+                    title: "Sourcing Strategy",
+                    icon: React.createElement(Briefcase),
+                    fields: [
+                        { key: 'vendorSelection', label: 'How was the vendor selected?', type: 'textarea', required: true },
+                        { key: 'vendorLeadTimes', label: 'What are the vendor lead times?', type: 'text', required: true },
+                        { key: 'competitiveBids', label: 'Were competitive bids obtained?', type: 'select', required: true, options: ['Yes', 'No'] },
+                        { key: 'supplierRisks', label: 'What are the supplier or quality risks?', type: 'textarea', required: true }
+                    ]
+                },
+                {
+                    title: "Risks & Blockers",
+                    icon: React.createElement(AlertCircle),
+                    fields: [
+                        { key: 'executionRisks', label: 'What are the project execution risks?', type: 'textarea', required: true },
+                        { key: 'safetyRisks', label: 'What are the safety risks?', type: 'textarea', required: true },
+                        { key: 'timelineRisks', label: 'What are the timeline risks?', type: 'textarea', required: true },
+                        { key: 'costRisks', label: 'What are the cost risks?', type: 'textarea', required: true },
+                        { key: 'mitigationStrategy', label: 'What is the mitigation strategy for each risk?', type: 'textarea', required: true }
+                    ]
+                },
+                {
+                    title: "Safety",
+                    icon: React.createElement(Shield),
+                    fields: [
+                        { key: 'safetyImprovements', label: 'What safety improvements are expected?', type: 'textarea', required: true },
+                        { key: 'newSafetyRisks', label: 'Are any new safety risks introduced?', type: 'textarea', required: true },
+                        { key: 'safetyAssessments', label: 'What safety assessments are required?', type: 'textarea', required: true },
+                        { key: 'safetyMetrics', label: 'What are the relevant safety metrics?', type: 'textarea', required: true }
+                    ]
+                },
+                {
+                    title: "Stakeholders",
+                    icon: React.createElement(Users),
+                    fields: [
+                        { key: 'requester', label: 'Who is the requester?', type: 'text', required: true },
+                        { key: 'financeContact', label: 'Who is the finance contact?', type: 'text', required: true },
+                        { key: 'budgetOwner', label: 'Who is the budget owner?', type: 'text', required: true },
+                        { key: 'keyStakeholders', label: 'Who are the key stakeholders (RME, Ops Engineering, WHS, etc.)?', type: 'textarea', required: true }
+                    ]
+                },
+                {
+                    title: "Appendix Requirements",
+                    icon: React.createElement(FileText),
+                    fields: [
+                        { key: 'hasFinancialAnalysis', label: 'Do you have financial analysis documents to attach?', type: 'select', required: true, options: ['Yes', 'No'] },
+                        { key: 'hasVendorQuotes', label: 'Do you have vendor quotes to include?', type: 'select', required: true, options: ['Yes', 'No'] },
+                        { key: 'hasDesignImages', label: 'Do you have design images or diagrams?', type: 'select', required: true, options: ['Yes', 'No'] },
+                        { key: 'hasPilotResults', label: 'Are there any pilot results to share?', type: 'select', required: true, options: ['Yes', 'No'] },
+                        { key: 'additionalMaterials', label: 'What additional supporting materials will you include?', type: 'textarea', required: false }
+                    ]
+                }
+            ];
+
+            // Load saved drafts on component mount
+            React.useEffect(() => {
+                const saved = JSON.parse(localStorage.getItem('amazonWhitepaperDrafts') || '[]');
+                setSavedDrafts(saved);
+                
+                // Auto-load the most recent draft if available
+                const autoSave = localStorage.getItem('amazonWhitepaperAutoSave');
+                if (autoSave) {
+                    const parsed = JSON.parse(autoSave);
+                    setFormData(parsed.data);
+                    setCurrentSection(parsed.section || 0);
+                    setLastSaved(new Date(parsed.timestamp));
+                }
+            }, []);
+
+            // Auto-save functionality
+            React.useEffect(() => {
+                const autoSaveData = {
+                    data: formData,
+                    section: currentSection,
+                    timestamp: new Date().toISOString()
+                };
+                
+                const timeoutId = setTimeout(() => {
+                    localStorage.setItem('amazonWhitepaperAutoSave', JSON.stringify(autoSaveData));
+                    setLastSaved(new Date());
+                }, 2000); // Auto-save after 2 seconds of inactivity
+
+                return () => clearTimeout(timeoutId);
+            }, [formData, currentSection]);
+
+            const handleInputChange = (key, value) => {
+                setFormData(prev => ({ ...prev, [key]: value }));
+                if (errors[key]) {
+                    setErrors(prev => ({ ...prev, [key]: null }));
+                }
+            };
+
+            const saveProgress = (name) => {
+                const newDraft = {
+                    id: Date.now(),
+                    name: name || `Draft ${new Date().toLocaleDateString()}`,
+                    data: formData,
+                    section: currentSection,
+                    timestamp: new Date().toISOString(),
+                    completion: calculateCompletion()
+                };
+
+                const updatedDrafts = [...savedDrafts, newDraft];
+                setSavedDrafts(updatedDrafts);
+                localStorage.setItem('amazonWhitepaperDrafts', JSON.stringify(updatedDrafts));
+                setShowSaveModal(false);
+                setDraftName('');
+                
+                alert('Progress saved successfully!');
+            };
+
+            const loadProgress = (draft) => {
+                setFormData(draft.data);
+                setCurrentSection(draft.section);
+                setShowLoadModal(false);
+                setLastSaved(new Date(draft.timestamp));
+            };
+
+            const deleteDraft = (draftId) => {
+                const updatedDrafts = savedDrafts.filter(draft => draft.id !== draftId);
+                setSavedDrafts(updatedDrafts);
+                localStorage.setItem('amazonWhitepaperDrafts', JSON.stringify(updatedDrafts));
+            };
+
+            const calculateCompletion = () => {
+                const totalFields = sections.reduce((acc, section) => acc + section.fields.filter(f => f.required).length, 0);
+                const completedFields = sections.reduce((acc, section) => {
+                    return acc + section.fields.filter(f => f.required && formData[f.key] && formData[f.key].toString().trim() !== '').length;
+                }, 0);
+                return Math.round((completedFields / totalFields) * 100);
+            };
+
+            const canGeneratePaper = () => {
+                return Object.keys(formData).length > 0;
+            };
+
+            const validateSection = (sectionIndex) => {
+                const section = sections[sectionIndex];
+                const newErrors = {};
+                
+                section.fields.forEach(field => {
+                    if (field.required && (!formData[field.key] || formData[field.key].toString().trim() === '')) {
+                        newErrors[field.key] = 'This field is required';
+                    }
+                    
+                    // Character limit validation
+                    if (field.maxLength && formData[field.key] && formData[field.key].length > field.maxLength) {
+                        newErrors[field.key] = `Must be ${field.maxLength} characters or less`;
+                    }
+                    
+                    // Project title format validation
+                    if (field.key === 'projectTitle' && formData[field.key]) {
+                        const title = formData[field.key];
+                        const parts = title.split('-');
+                        if (parts.length < 4) {
+                            newErrors[field.key] = 'Format must be: Region-BU-FacilityType-Site-ProjectDescription';
+                        } else if (title.length > 30) {
+                            newErrors[field.key] = 'Project title must be 30 characters or less';
+                        }
+                    }
+                });
+
+                if (sectionIndex === 1) {
+                    const capex = parseFloat(formData.capex || 0);
+                    const opex = parseFloat(formData.opex || 0);
+                    const total = parseFloat(formData.totalFunding || 0);
+
+                    if (total > 0 && Math.abs((capex + opex) - total) > 0.01) {
+                        newErrors.totalFunding = 'CapEx + OpEx should equal total funding';
+                    }
+                }
+
+                if (sectionIndex === 2 && formData.approvalDate && formData.poIssuanceDate) {
+                    const approvalDate = new Date(formData.approvalDate);
+                    const poIssuanceDate = new Date(formData.poIssuanceDate);
+                    
+                    if (poIssuanceDate < approvalDate) {
+                        newErrors.poIssuanceDate = 'PO issuance should be after approval date';
+                    }
+                }
+
+                setErrors(prev => ({ ...prev, ...newErrors }));
+                return Object.keys(newErrors).length === 0;
+            };
+
+            const generateWhitePaper = () => {
+                setIsGenerating(true);
+                
+                // Check for missing required fields but allow generation
+                const missingFields = [];
+                sections.forEach((section, sectionIndex) => {
+                    section.fields.forEach(field => {
+                        if (field.required && (!formData[field.key] || formData[field.key].toString().trim() === '')) {
+                            missingFields.push(`${section.title}: ${field.label}`);
+                        }
+                    });
+                });
+
+                if (missingFields.length > 0) {
+                    const proceed = confirm(
+                        `The following required fields are missing:\n\n${missingFields.join('\n')}\n\nDo you want to generate the white paper anyway? Missing information will be marked as "N/A" or "Not specified."`
+                    );
+                    
+                    if (!proceed) {
+                        setIsGenerating(false);
+                        return;
+                    }
+                }
+
+                // Validate what data we have
+                for (let i = 0; i < sections.length; i++) {
+                    validateSection(i);
+                }
+
+                const paper = createWhitePaperHTML();
+                setGeneratedPaper(paper);
+                setIsGenerating(false);
+            };
+
+            const createWhitePaperHTML = () => {
+                return `<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @page { size: letter; margin: 1in; }
+        body { 
+            font-family: Arial, sans-serif; 
+            font-size: 10pt; 
+            line-height: 1.4; 
+            text-align: justify; 
+            color: #000;
+            max-width: 100%;
+        }
+        h1 { 
+            font-size: 14pt; 
+            font-weight: bold; 
+            margin: 20pt 0 10pt 0; 
+            text-align: center; 
+            page-break-after: avoid;
+        }
+        h2 { 
+            font-size: 12pt; 
+            font-weight: bold; 
+            margin: 15pt 0 8pt 0; 
+            page-break-after: avoid;
+        }
+        h3 { 
+            font-size: 10pt; 
+            font-weight: bold; 
+            margin: 10pt 0 5pt 0; 
+            page-break-after: avoid;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 10pt 0; 
+        }
+        th, td { 
+            border: 1px solid #000; 
+            padding: 5pt; 
+            text-align: left; 
+            vertical-align: top;
+        }
+        th { 
+            background-color: #f0f0f0; 
+            font-weight: bold; 
+        }
+        .header { 
+            text-align: center; 
+            margin-bottom: 30pt; 
+        }
+        .section { 
+            margin-bottom: 20pt; 
+            page-break-inside: avoid;
+        }
+        p {
+            margin: 8pt 0;
+            text-align: justify;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>${formData.projectTitle || 'Amazon White Paper'}</h1>
+        <p><strong>Business Unit:</strong> ${formData.businessUnit || 'N/A'}</p>
+        <p><strong>Location:</strong> ${formData.location || 'N/A'}</p>
+        <p><strong>Site Codes:</strong> ${formData.siteCodes || 'N/A'}</p>
+        <p><strong>CAR Number:</strong> ${formData.carNumber || 'N/A'}</p>
+        <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+    </div>
+
+    <div class="section">
+        <h2>Executive Summary</h2>
+        <p>This document requests approval for ${formData.projectTitle || 'the proposed project'} with a total funding requirement of ${parseFloat(formData.totalFunding || 0).toLocaleString()}. The project is categorized as ${formData.requestSubType || 'N/A'} and is planned to go live on ${formData.goLiveDate ? new Date(formData.goLiveDate).toLocaleDateString() : 'TBD'}.</p>
+        <p>The project addresses critical operational needs and is expected to deliver significant business value through ${formData.expectedOutcomes || 'improved efficiency and cost savings'}.</p>
+    </div>
+
+    <div class="section">
+        <h2>Financial Summary</h2>
+        <table>
+            <tr><th>Financial Metric</th><th>Amount</th></tr>
+            <tr><td>Total Funding Requested</td><td>${parseFloat(formData.totalFunding || 0).toLocaleString()}</td></tr>
+            <tr><td>CapEx</td><td>${parseFloat(formData.capex || 0).toLocaleString()}</td></tr>
+            <tr><td>OpEx</td><td>${parseFloat(formData.opex || 0).toLocaleString()}</td></tr>
+            <tr><td>NPV</td><td>${parseFloat(formData.npv || 0).toLocaleString()}</td></tr>
+            <tr><td>Payback Period</td><td>${formData.paybackPeriod || 'N/A'} months</td></tr>
+            <tr><td>Included in OP2 Budget</td><td>${formData.inOP2Budget || 'N/A'}</td></tr>
+        </table>
+        
+        <h3>Cost Breakdown</h3>
+        <table>
+            <tr><th>Category</th><th>Amount</th><th>Percentage</th></tr>
+            <tr><td>Vendor Labor</td><td>${parseFloat(formData.vendorLaborCost || 0).toLocaleString()}</td><td>${formData.totalFunding ? Math.round((parseFloat(formData.vendorLaborCost || 0) / parseFloat(formData.totalFunding)) * 100) : 0}%</td></tr>
+            <tr><td>Equipment</td><td>${parseFloat(formData.equipmentCost || 0).toLocaleString()}</td><td>${formData.totalFunding ? Math.round((parseFloat(formData.equipmentCost || 0) / parseFloat(formData.totalFunding)) * 100) : 0}%</td></tr>
+            <tr><td>Freight</td><td>${parseFloat(formData.freightCost || 0).toLocaleString()}</td><td>${formData.totalFunding ? Math.round((parseFloat(formData.freightCost || 0) / parseFloat(formData.totalFunding)) * 100) : 0}%</td></tr>
+            <tr><td>Contingency</td><td>${parseFloat(formData.contingencyAmount || 0).toLocaleString()}</td><td>${formData.totalFunding ? Math.round((parseFloat(formData.contingencyAmount || 0) / parseFloat(formData.totalFunding)) * 100) : 0}%</td></tr>
+        </table>
+        ${formData.fundingSource && formData.inOP2Budget === 'No' ? `<p><strong>Funding Source:</strong> ${formData.fundingSource}</p>` : ''}
+        ${formData.otherCosts ? `<p><strong>Other Costs:</strong> ${formData.otherCosts}</p>` : ''}
+    </div>
+
+    <div class="section">
+        <h2>Problem Statement</h2>
+        <h3>Current State</h3>
+        <p>${formData.currentState || 'Current operational state not specified.'}</p>
+        
+        <h3>Key Performance Indicators</h3>
+        <p>${formData.problemMetrics || 'Specific metrics not provided.'}</p>
+        
+        <h3>Historical Data</h3>
+        <p>${formData.historicalData || 'Historical data analysis not provided.'}</p>
+        
+        <h3>Business Impact</h3>
+        <p>${formData.businessImpact || 'Business impact analysis not provided.'}</p>
+        
+        <h3>Safety, Quality, and Efficiency Issues</h3>
+        <p>${formData.safetyQualityIssues || 'Safety and quality issues not specified.'}</p>
+    </div>
+
+    <div class="section">
+        <h2>Proposed Solution</h2>
+        <h3>Recommended Approach</h3>
+        <p>${formData.recommendedSolution || 'Recommended solution not specified.'}</p>
+        
+        <h3>Solution Rationale</h3>
+        <p>${formData.solutionRationale || 'Solution rationale not provided.'}</p>
+        
+        <h3>Expected Outcomes</h3>
+        <p>${formData.expectedOutcomes || 'Expected outcomes not specified.'}</p>
+        
+        <h3>Success Metrics</h3>
+        <p>${formData.successMeasurement || 'Success measurement criteria not defined.'}</p>
+        
+        <h3>Alternatives Considered</h3>
+        <p>${formData.alternativesConsidered || 'Alternative solutions not documented.'}</p>
+    </div>
+
+    <div class="section">
+        <h2>Project Scope</h2>
+        <p><strong>Impacted Sites:</strong> ${formData.impactedSites || 'Impact sites not specified.'}</p>
+        <p><strong>Labor Type:</strong> ${formData.laborType || 'N/A'}</p>
+        ${formData.vendorNames ? `<p><strong>Vendors:</strong> ${formData.vendorNames}</p>` : ''}
+        
+        <h3>Installation Process</h3>
+        <p>${formData.installationProcess || 'Installation process not detailed.'}</p>
+        
+        <h3>Operational Impacts</h3>
+        <p>${formData.operationalImpacts || 'Operational impacts not specified.'}</p>
+        
+        ${formData.trainingRequirements ? `<h3>Training Requirements</h3><p>${formData.trainingRequirements}</p>` : ''}
+    </div>
+
+    <div class="section">
+        <h2>Project Timeline</h2>
+        <table>
+            <tr><th>Milestone</th><th>Date</th></tr>
+            <tr><td>Approval Required By</td><td>${formData.approvalDate ? new Date(formData.approvalDate).toLocaleDateString() : 'N/A'}</td></tr>
+            <tr><td>PO Issuance</td><td>${formData.poIssuanceDate ? new Date(formData.poIssuanceDate).toLocaleDateString() : 'N/A'}</td></tr>
+            <tr><td>Project Start</td><td>${formData.projectStartDate ? new Date(formData.projectStartDate).toLocaleDateString() : 'N/A'}</td></tr>
+            <tr><td>Project Completion</td><td>${formData.projectCompletionDate ? new Date(formData.projectCompletionDate).toLocaleDateString() : 'N/A'}</td></tr>
+            <tr><td>Go-Live</td><td>${formData.goLiveDate ? new Date(formData.goLiveDate).toLocaleDateString() : 'N/A'}</td></tr>
+            <tr><td>Benefits Realized</td><td>${formData.benefitsRealized ? new Date(formData.benefitsRealized).toLocaleDateString() : 'N/A'}</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Sourcing Strategy</h2>
+        <h3>Vendor Selection Process</h3>
+        <p>${formData.vendorSelection || 'Vendor selection process not documented.'}</p>
+        
+        <p><strong>Lead Times:</strong> ${formData.vendorLeadTimes || 'N/A'}</p>
+        <p><strong>Competitive Bids Obtained:</strong> ${formData.competitiveBids || 'N/A'}</p>
+        
+        <h3>Supplier and Quality Risks</h3>
+        <p>${formData.supplierRisks || 'Supplier risks not identified.'}</p>
+    </div>
+
+    <div class="section">
+        <h2>Risk Assessment and Mitigation</h2>
+        <h3>Project Execution Risks</h3>
+        <p>${formData.executionRisks || 'Execution risks not identified.'}</p>
+        
+        <h3>Safety Risks</h3>
+        <p>${formData.safetyRisks || 'Safety risks not identified.'}</p>
+        
+        <h3>Timeline Risks</h3>
+        <p>${formData.timelineRisks || 'Timeline risks not identified.'}</p>
+        
+        <h3>Cost Risks</h3>
+        <p>${formData.costRisks || 'Cost risks not identified.'}</p>
+        
+        <h3>Mitigation Strategy</h3>
+        <p>${formData.mitigationStrategy || 'Mitigation strategies not defined.'}</p>
+    </div>
+
+    <div class="section">
+        <h2>Safety Analysis</h2>
+        <h3>Expected Safety Improvements</h3>
+        <p>${formData.safetyImprovements || 'Safety improvements not specified.'}</p>
+        
+        <h3>New Safety Risks Introduced</h3>
+        <p>${formData.newSafetyRisks || 'New safety risks not identified.'}</p>
+        
+        <h3>Required Safety Assessments</h3>
+        <p>${formData.safetyAssessments || 'Safety assessments not defined.'}</p>
+        
+        <h3>Safety Metrics</h3>
+        <p>${formData.safetyMetrics || 'Safety metrics not specified.'}</p>
+    </div>
+
+    <div class="section">
+        <h2>Stakeholders and Contacts</h2>
+        <table>
+            <tr><th>Role</th><th>Name/Contact</th></tr>
+            <tr><td>Requester</td><td>${formData.requester || 'N/A'}</td></tr>
+            <tr><td>Finance Contact</td><td>${formData.financeContact || 'N/A'}</td></tr>
+            <tr><td>Budget Owner</td><td>${formData.budgetOwner || 'N/A'}</td></tr>
+        </table>
+        
+        <h3>Key Stakeholders</h3>
+        <p>${formData.keyStakeholders || 'Key stakeholders not identified.'}</p>
+    </div>
+
+    <div class="section page-break">
+        <h2>Appendices</h2>
+        <p>The following supporting materials are ${formData.hasFinancialAnalysis === 'Yes' || formData.hasVendorQuotes === 'Yes' || formData.hasDesignImages === 'Yes' || formData.hasPilotResults === 'Yes' ? 'included' : 'not included'} with this white paper:</p>
+        
+        <ul>
+            <li><strong>Financial Analysis Documents:</strong> ${formData.hasFinancialAnalysis === 'Yes' ? 'Included' : 'Not Available'}</li>
+            <li><strong>Vendor Quotes:</strong> ${formData.hasVendorQuotes === 'Yes' ? 'Included' : 'Not Available'}</li>
+            <li><strong>Design Images/Diagrams:</strong> ${formData.hasDesignImages === 'Yes' ? 'Included' : 'Not Available'}</li>
+            <li><strong>Pilot Results:</strong> ${formData.hasPilotResults === 'Yes' ? 'Included' : 'Not Available'}</li>
+        </ul>
+        
+        ${formData.additionalMaterials ? `<h3>Additional Supporting Materials</h3><p>${formData.additionalMaterials}</p>` : ''}
+        
+        <p><em>Note: This white paper follows Amazon's standard format with letter-sized pages, 1-inch margins, 10-point font, and justified text alignment.</em></p>
+    </div>
+</body>
+</html>`;
+            };
+
+            const downloadPaper = () => {
+                const printWindow = window.open('', '_blank');
+                printWindow.document.write(generatedPaper);
+                printWindow.document.close();
+                printWindow.print();
+            };
+
+            const nextSection = () => {
+                if (validateSection(currentSection)) {
+                    setCurrentSection(prev => Math.min(prev + 1, sections.length - 1));
+                }
+            };
+
+            const prevSection = () => {
+                setCurrentSection(prev => Math.max(prev - 1, 0));
+            };
+
+            const renderField = (field) => {
+                const value = formData[field.key] || '';
+                const error = errors[field.key];
+
+                return React.createElement('div', {
+                    key: field.key,
+                    className: 'mb-4'
+                }, [
+                    React.createElement('label', {
+                        key: 'label',
+                        className: 'block text-sm font-medium text-gray-700 mb-2'
+                    }, [
+                        field.label,
+                        field.required && React.createElement('span', {
+                            key: 'required',
+                            className: 'text-red-500 ml-1'
+                        }, '*'),
+                        field.maxLength && React.createElement('span', {
+                            key: 'counter',
+                            className: 'text-gray-500 ml-2'
+                        }, `(${value.length}/${field.maxLength})`)
+                    ]),
+                    
+                    field.helpText && React.createElement('div', {
+                        key: 'help',
+                        className: 'mb-2 p-3 bg-blue-50 border border-blue-200 rounded-md'
+                    }, React.createElement('p', {
+                        className: 'text-sm text-blue-700'
+                    }, field.helpText)),
+                    
+                    field.type === 'textarea' ? React.createElement('textarea', {
+                        key: 'input',
+                        value: value,
+                        onChange: (e) => handleInputChange(field.key, e.target.value),
+                        className: `w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${error ? 'border-red-500' : 'border-gray-300'}`,
+                        rows: 4,
+                        placeholder: field.label,
+                        maxLength: field.maxLength
+                    }) : field.type === 'select' ? React.createElement('select', {
+                        key: 'input',
+                        value: value,
+                        onChange: (e) => handleInputChange(field.key, e.target.value),
+                        className: `w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${error ? 'border-red-500' : 'border-gray-300'}`
+                    }, [
+                        React.createElement('option', { key: 'empty', value: '' }, 'Select an option'),
+                        ...field.options.map(option => 
+                            React.createElement('option', { key: option, value: option }, option)
+                        )
+                    ]) : React.createElement('input', {
+                        key: 'input',
+                        type: field.type,
+                        value: value,
+                        onChange: (e) => handleInputChange(field.key, e.target.value),
+                        className: `w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${error ? 'border-red-500' : 'border-gray-300'}`,
+                        placeholder: field.label,
+                        maxLength: field.maxLength
+                    }),
+                    
+                    error && React.createElement('p', {
+                        key: 'error',
+                        className: 'mt-1 text-sm text-red-600 flex items-center'
+                    }, [
+                        React.createElement(AlertCircle, { key: 'icon', className: 'w-4 h-4 mr-1' }),
+                        error
+                    ])
+                ]);
+            };
+
+            if (generatedPaper) {
+                return React.createElement('div', {
+                    className: 'min-h-screen bg-gray-100 py-8'
+                }, React.createElement('div', {
+                    className: 'max-w-5xl mx-auto px-4'
+                }, React.createElement('div', {
+                    className: 'bg-white rounded-lg shadow-lg p-6 mb-6'
+                }, [
+                    React.createElement('div', {
+                        key: 'header',
+                        className: 'flex justify-between items-center mb-6'
+                    }, [
+                        React.createElement('h1', {
+                            key: 'title',
+                            className: 'text-2xl font-bold text-gray-800 flex items-center'
+                        }, [
+                            React.createElement(CheckCircle, { key: 'icon', className: 'w-6 h-6 text-green-500 mr-2' }),
+                            'White Paper Generated Successfully'
+                        ]),
+                        React.createElement('div', {
+                            key: 'buttons',
+                            className: 'flex space-x-4'
+                        }, [
+                            React.createElement('button', {
+                                key: 'download',
+                                onClick: downloadPaper,
+                                className: 'bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 flex items-center transition-colors'
+                            }, [
+                                React.createElement(Download, { key: 'icon', className: 'w-4 h-4 mr-2' }),
+                                'Print/Download'
+                            ]),
+                            React.createElement('button', {
+                                key: 'new',
+                                onClick: () => {
+                                    setGeneratedPaper('');
+                                    setCurrentSection(0);
+                                },
+                                className: 'bg-gray-600 text-white px-4 py-2 rounded-md hover:bg-gray-700'
+                            }, 'Create New Paper')
+                        ])
+                    ]),
+                    
+                    React.createElement('div', {
+                        key: 'paper',
+                        className: 'border border-gray-300 bg-white p-8 shadow-sm max-h-96 overflow-y-auto',
+                        dangerouslySetInnerHTML: { __html: generatedPaper }
+                    })
+                ])));
+            }
+
+            return React.createElement('div', {
+                className: 'min-h-screen bg-gray-100 py-8'
+            }, React.createElement('div', {
+                className: 'max-w-4xl mx-auto px-4'
+            }, React.createElement('div', {
+                className: 'bg-white rounded-lg shadow-lg p-6 mb-6'
+            }, [
+                React.createElement('h1', {
+                    key: 'title',
+                    className: 'text-3xl font-bold text-gray-800 mb-2 flex items-center'
+                }, [
+                    React.createElement(FileText, { key: 'icon', className: 'w-8 h-8 text-blue-600 mr-3' }),
+                    'Amazon White Paper Generator'
+                ]),
+                
+                React.createElement('p', {
+                    key: 'description',
+                    className: 'text-gray-600 mb-6'
+                }, 'Complete all sections to generate a professional white paper following Amazon standards. Your progress is automatically saved every 2 seconds. Use the save/load buttons to manage multiple drafts.'),
+                
+                // Auto-save indicator and action buttons
+                React.createElement('div', {
+                    key: 'controls',
+                    className: 'flex justify-between items-center mb-6'
+                }, [
+                    React.createElement('div', {
+                        key: 'autosave',
+                        className: 'flex items-center text-sm text-gray-500'
+                    }, [
+                        React.createElement(Clock, { key: 'icon', className: 'w-4 h-4 mr-1' }),
+                        lastSaved ? `Auto-saved: ${lastSaved.toLocaleTimeString()}` : 'Not saved yet'
+                    ]),
+                    React.createElement('div', {
+                        key: 'buttons',
+                        className: 'flex space-x-2'
+                    }, [
+                        React.createElement('button', {
+                            key: 'save',
+                            onClick: () => setShowSaveModal(true),
+                            className: 'flex items-center px-3 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors text-sm'
+                        }, [
+                            React.createElement(Save, { key: 'icon', className: 'w-4 h-4 mr-1' }),
+                            'Save Draft'
+                        ]),
+                        React.createElement('button', {
+                            key: 'load',
+                            onClick: () => setShowLoadModal(true),
+                            className: 'flex items-center px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm'
+                        }, [
+                            React.createElement(FolderOpen, { key: 'icon', className: 'w-4 h-4 mr-1' }),
+                            'Load Draft'
+                        ])
+                    ])
+                ]),
+
+                // Progress Indicator
+                React.createElement('div', {
+                    key: 'progress',
+                    className: 'mb-8'
+                }, [
+                    React.createElement('div', {
+                        key: 'progress-header',
+                        className: 'flex justify-between items-center mb-4'
+                    }, [
+                        React.createElement('span', {
+                            key: 'progress-text',
+                            className: 'text-sm font-medium text-gray-700'
+                        }, `Progress: ${calculateCompletion()}% Complete`),
+                        React.createElement('span', {
+                            key: 'section-text',
+                            className: 'text-sm text-gray-500'
+                        }, `Section ${currentSection + 1} of ${sections.length}`)
+                    ]),
+                    React.createElement('div', {
+                        key: 'progress-bar',
+                        className: 'w-full bg-gray-200 rounded-full h-2'
+                    }, React.createElement('div', {
+                        className: 'bg-blue-600 h-2 rounded-full transition-all duration-300',
+                        style: { width: `${calculateCompletion()}%` }
+                    }))
+                ]),
+
+                // Section Navigation
+                React.createElement('div', {
+                    key: 'section-nav',
+                    className: 'mb-6'
+                }, React.createElement('div', {
+                    className: 'flex flex-wrap gap-2'
+                }, sections.map((section, index) => {
+                    const hasRequiredFields = section.fields.some(field => field.required);
+                    const hasData = section.fields.some(field => formData[field.key]);
+                    const allRequiredFilled = section.fields.every(field => 
+                        !field.required || (formData[field.key] && formData[field.key].toString().trim() !== '')
+                    );
+                    
+                    let statusColor = 'bg-gray-200 text-gray-600';
+                    if (hasData && !allRequiredFilled) statusColor = 'bg-yellow-200 text-yellow-800';
+                    if (allRequiredFilled) statusColor = 'bg-green-200 text-green-800';
+                    if (index === currentSection) statusColor = 'bg-blue-600 text-white';
+
+                    return React.createElement('button', {
+                        key: index,
+                        onClick: () => setCurrentSection(index),
+                        className: `px-3 py-2 rounded-md text-sm font-medium transition-colors ${statusColor} hover:opacity-80`
+                    }, `${index + 1}. ${section.title}`);
+                }))),
+
+                // Current Section
+                React.createElement('div', {
+                    key: 'current-section',
+                    className: 'bg-gray-50 rounded-lg p-6 mb-6'
+                }, [
+                    React.createElement('div', {
+                        key: 'section-header',
+                        className: 'flex items-center mb-4'
+                    }, [
+                        sections[currentSection].icon,
+                        React.createElement('h2', {
+                            key: 'section-title',
+                            className: 'text-xl font-semibold text-gray-800 ml-2'
+                        }, sections[currentSection].title)
+                    ]),
+                    
+                    React.createElement('div', {
+                        key: 'fields',
+                        className: 'grid grid-cols-1 gap-4'
+                    }, sections[currentSection].fields.map(renderField))
+                ]),
+
+                // Navigation Buttons
+                React.createElement('div', {
+                    key: 'nav-buttons',
+                    className: 'flex justify-between items-center'
+                }, [
+                    React.createElement('button', {
+                        key: 'prev',
+                        onClick: prevSection,
+                        disabled: currentSection === 0,
+                        className: `flex items-center px-4 py-2 rounded-md font-medium ${
+                            currentSection === 0
+                                ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                : 'bg-gray-600 text-white hover:bg-gray-700'
+                        } transition-colors`
+                    }, [
+                        React.createElement(ChevronLeft, { key: 'icon', className: 'w-4 h-4 mr-2' }),
+                        'Previous'
+                    ]),
+
+                    React.createElement('div', {
+                        key: 'right-buttons',
+                        className: 'flex space-x-4'
+                    }, [
+                        React.createElement('button', {
+                            key: 'generate',
+                            onClick: generateWhitePaper,
+                            disabled: isGenerating || !canGeneratePaper(),
+                            className: `flex items-center px-6 py-2 rounded-md font-medium ${
+                                isGenerating || !canGeneratePaper()
+                                    ? 'bg-gray-400 cursor-not-allowed'
+                                    : 'bg-green-600 hover:bg-green-700'
+                            } text-white transition-colors`
+                        }, isGenerating ? [
+                            React.createElement('div', { 
+                                key: 'spinner',
+                                className: 'animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2' 
+                            }),
+                            'Generating...'
+                        ] : [
+                            React.createElement(FileText, { key: 'icon', className: 'w-4 h-4 mr-2' }),
+                            'Generate White Paper'
+                        ]),
+
+                        currentSection < sections.length - 1 && React.createElement('button', {
+                            key: 'next',
+                            onClick: nextSection,
+                            className: 'flex items-center px-4 py-2 bg-blue-600 text-white rounded-md font-medium hover:bg-blue-700 transition-colors'
+                        }, [
+                            'Next',
+                            React.createElement(ChevronRight, { key: 'icon', className: 'w-4 h-4 ml-2' })
+                        ])
+                    ])
+                ]),
+
+                // Validation Summary
+                Object.keys(errors).length > 0 && React.createElement('div', {
+                    key: 'errors',
+                    className: 'mt-6 p-4 bg-red-50 border border-red-200 rounded-md'
+                }, [
+                    React.createElement('div', {
+                        key: 'error-header',
+                        className: 'flex items-center mb-2'
+                    }, [
+                        React.createElement(AlertCircle, { key: 'icon', className: 'w-5 h-5 text-red-500 mr-2' }),
+                        React.createElement('h3', {
+                            key: 'title',
+                            className: 'text-sm font-medium text-red-800'
+                        }, 'Please fix the following errors:')
+                    ]),
+                    React.createElement('ul', {
+                        key: 'error-list',
+                        className: 'text-sm text-red-700 list-disc list-inside'
+                    }, Object.entries(errors).map(([key, error]) =>
+                        React.createElement('li', { key: key }, error)
+                    ))
+                ]),
+
+                // Help Text
+                React.createElement('div', {
+                    key: 'help',
+                    className: 'mt-6 p-4 bg-blue-50 border border-blue-200 rounded-md'
+                }, [
+                    React.createElement('h3', {
+                        key: 'help-title',
+                        className: 'text-sm font-medium text-blue-800 mb-2'
+                    }, 'Amazon White Paper Standards'),
+                    React.createElement('ul', {
+                        key: 'help-list',
+                        className: 'text-sm text-blue-700 space-y-1'
+                    }, [
+                        React.createElement('li', { key: '1' }, '• Letter-sized paper (8.5" x 11")'),
+                        React.createElement('li', { key: '2' }, '• 1-inch margins on all sides'),
+                        React.createElement('li', { key: '3' }, '• 10-point Arial font'),
+                        React.createElement('li', { key: '4' }, '• Justified text alignment'),
+                        React.createElement('li', { key: '5' }, '• Maximum 6 pages for main content'),
+                        React.createElement('li', { key: '6' }, '• Maximum 10 pages for appendices'),
+                        React.createElement('li', { key: '7' }, '• All financial calculations must be accurate'),
+                        React.createElement('li', { key: '8' }, '• All required fields must be completed')
+                    ])
+                ]),
+
+                // Modals
+                showSaveModal && React.createElement('div', {
+                    key: 'save-modal',
+                    className: 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50'
+                }, React.createElement('div', {
+                    className: 'bg-white rounded-lg p-6 w-96'
+                }, [
+                    React.createElement('h3', {
+                        key: 'modal-title',
+                        className: 'text-lg font-semibold mb-4'
+                    }, 'Save Draft'),
+                    React.createElement('input', {
+                        key: 'draft-input',
+                        type: 'text',
+                        value: draftName,
+                        onChange: (e) => setDraftName(e.target.value),
+                        placeholder: 'Enter draft name (optional)',
+                        className: 'w-full px-3 py-2 border border-gray-300 rounded-md mb-4'
+                    }),
+                    React.createElement('div', {
+                        key: 'modal-buttons',
+                        className: 'flex justify-end space-x-3'
+                    }, [
+                        React.createElement('button', {
+                            key: 'cancel',
+                            onClick: () => setShowSaveModal(false),
+                            className: 'px-4 py-2 text-gray-600 hover:text-gray-800'
+                        }, 'Cancel'),
+                        React.createElement('button', {
+                            key: 'save',
+                            onClick: () => saveProgress(draftName),
+                            className: 'px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700'
+                        }, 'Save')
+                    ])
+                ])),
+
+                showLoadModal && React.createElement('div', {
+                    key: 'load-modal',
+                    className: 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50'
+                }, React.createElement('div', {
+                    className: 'bg-white rounded-lg p-6 w-96 max-h-96 overflow-y-auto'
+                }, [
+                    React.createElement('h3', {
+                        key: 'modal-title',
+                        className: 'text-lg font-semibold mb-4'
+                    }, 'Load Draft'),
+                    savedDrafts.length === 0 ? React.createElement('p', {
+                        key: 'no-drafts',
+                        className: 'text-gray-500 mb-4'
+                    }, 'No saved drafts found.') : React.createElement('div', {
+                        key: 'drafts-list',
+                        className: 'space-y-2 mb-4'
+                    }, savedDrafts.map(draft => 
+                        React.createElement('div', {
+                            key: draft.id,
+                            className: 'border border-gray-200 rounded-md p-3'
+                        }, React.createElement('div', {
+                            className: 'flex justify-between items-start'
+                        }, [
+                            React.createElement('div', {
+                                key: 'draft-info',
+                                className: 'flex-1'
+                            }, [
+                                React.createElement('h4', {
+                                    key: 'name',
+                                    className: 'font-medium'
+                                }, draft.name),
+                                React.createElement('p', {
+                                    key: 'date',
+                                    className: 'text-sm text-gray-500'
+                                }, new Date(draft.timestamp).toLocaleString()),
+                                React.createElement('p', {
+                                    key: 'completion',
+                                    className: 'text-sm text-blue-600'
+                                }, `${draft.completion}% Complete`)
+                            ]),
+                            React.createElement('div', {
+                                key: 'draft-actions',
+                                className: 'flex space-x-2'
+                            }, [
+                                React.createElement('button', {
+                                    key: 'load',
+                                    onClick: () => loadProgress(draft),
+                                    className: 'px-2 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700'
+                                }, 'Load'),
+                                React.createElement('button', {
+                                    key: 'delete',
+                                    onClick: () => deleteDraft(draft.id),
+                                    className: 'px-2 py-1 bg-red-600 text-white rounded text-sm hover:bg-red-700'
+                                }, React.createElement(Trash2, { className: 'w-3 h-3' }))
+                            ])
+                        ]))
+                    )),
+                    React.createElement('div', {
+                        key: 'modal-close',
+                        className: 'flex justify-end'
+                    }, React.createElement('button', {
+                        onClick: () => setShowLoadModal(false),
+                        className: 'px-4 py-2 text-gray-600 hover:text-gray-800'
+                    }, 'Close'))
+                ]))
+            ])));
+        };
+
+        ReactDOM.render(React.createElement(AmazonWhitePaperGenerator), document.getElementById('root'));
+    </script>
+</body>
+</html>
+                        
